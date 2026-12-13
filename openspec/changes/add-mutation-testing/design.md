@@ -36,7 +36,7 @@
 
 ### Surviving mutants
 
-- Error messages: the spec now requires them to name the offending member and effort (spec delta); the tests check this with `toThrow(InvalidTurnInputError)` and a message match on the named values, which kills the `""` mutants.
+- Error messages: the spec now requires them to name the offending member and effort (spec delta); the tests check this through a `rejection()` helper, which requires an `InvalidTurnInputError` and returns it, then match its message on the named values; efforts are matched as standalone numbers by a `standalone()` helper, so a digit inside a date or another number does not count. This kills the `""` mutants.
 - `isBefore`: rewritten as "lower total wins; higher total loses; otherwise the older last completion wins". Every relational operator now changes behaviour on equal totals, which the tie tests cover.
 - The error's `name`: excluded with `// Stryker disable next-line StringLiteral: …`, because it is a diagnostic detail of the class, not product behaviour.
 
