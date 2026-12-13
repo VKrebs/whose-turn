@@ -5,3 +5,4 @@
 !/eslint.config.js
 !/package.json
 !/tsconfig.json
+!/stryker.config.json

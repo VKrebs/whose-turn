@@ -11,6 +11,11 @@ ci:
     pnpm exec eslint .
     pnpm exec tsc
     pnpm exec vitest run
+    pnpm exec stryker run
+
+# Mutation testing alone; the HTML report is written to reports/mutation/.
+mutation:
+    pnpm exec stryker run
 
 # Format the files Prettier owns.
 fmt:
