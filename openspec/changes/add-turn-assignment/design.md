@@ -36,8 +36,8 @@ The function validates the members, then walks the completions once, accumulatin
 
 ### Toolchain
 
-- `mise.toml`: `node = "26"` (current LTS; also enough for Fonderie's tools, which needed 22) and `pnpm = "12"`.
-- Development dependencies, exact versions in `pnpm-lock.yaml`: `typescript` `~6.0.3` (typescript-eslint supports up to 6.0; Renovate will propose 7 once it can), `vitest`, `prettier`, `eslint`, `typescript-eslint`, `@eslint/js`. No runtime dependency.
+- Every version is pinned exactly, and Renovate proposes upgrades: in `mise.toml`, `just = "1.59.0"`, `node = "26.15.0"` (current LTS; also enough for Fonderie's tools, which needed 22) and `pnpm = "12.29.0"`; in `package.json`, exact versions without `^` or `~`, and `saveExact: true` in `pnpm-workspace.yaml` so later `pnpm add` pins too.
+- Development dependencies: `typescript` `6.0.3` (typescript-eslint supports up to 6.0; Renovate will propose 7 once it can), `vitest`, `prettier`, `eslint`, `typescript-eslint`, `@eslint/js`. No runtime dependency.
 - `tsconfig.json`: `strict`, plus `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`, `noEmit`; ES modules.
 - `eslint.config.js`: `@eslint/js` recommended and typescript-eslint `strictTypeChecked`, with type information from `tsconfig.json`.
 - Prettier with default settings (it reads `.editorconfig`). It checks only the files the stack owns: `src/` and the root configuration files. Markdown and YAML owned by Fonderie or OpenSpec are excluded through `.prettierignore`, so `just update-fonderie` never produces formatting failures.

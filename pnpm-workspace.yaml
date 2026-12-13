@@ -1,0 +1,2 @@
+# pnpm settings. Dependencies are pinned to exact versions; Renovate proposes upgrades.
+saveExact: true
