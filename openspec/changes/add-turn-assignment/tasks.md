@@ -15,7 +15,7 @@
 
 ## 3. Integration
 
-- [ ] 3.1 Push the branch and open a pull request naming and justifying each new dependency; verify `fonderie / just ci` passes on GitHub
+- [x] 3.1 Push the branch and open a pull request naming and justifying each new dependency; verify `fonderie / just ci` passes on GitHub
 
 ## Workflow follow-up
 
