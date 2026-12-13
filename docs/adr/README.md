@@ -6,3 +6,4 @@ Decisions that are hard to reverse, recorded with [MADR 4.0.0](https://adr.githu
 | --- | --- | --- |
 | [0001](0001-inherit-fonderie-decisions.md) | Inherit Fonderie's decisions | accepted |
 | [0002](0002-typescript-with-prettier-and-eslint.md) | TypeScript on Node, checked by Prettier, ESLint and Vitest | accepted |
+| [0003](0003-mutation-testing-with-strykerjs.md) | Mutation testing with StrykerJS, failing below 90% | accepted |
