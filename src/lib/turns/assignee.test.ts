@@ -281,6 +281,15 @@ describe("Invalid input is rejected", () => {
     expect(() => assignee("dishes", input)).toThrow(InvalidTurnInputError);
   });
 
+  it("Completion time that is not a valid instant", () => {
+    const input = household(
+      ["Ana", "Ben"],
+      [completion("Ana", "dishes", 1, "not a date")],
+    );
+
+    expect(() => assignee("dishes", input)).toThrow(InvalidTurnInputError);
+  });
+
   it("Member listed twice", () => {
     const input = household(["Ana", "Ben", "Ana"]);
 

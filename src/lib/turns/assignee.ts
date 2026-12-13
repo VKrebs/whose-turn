@@ -93,7 +93,7 @@ function validate(input: TurnInput): void {
       );
     }
   }
-  for (const { member, effort } of input.completions) {
+  for (const { member, effort, at } of input.completions) {
     if (!members.has(member)) {
       throw new InvalidTurnInputError(
         `Completion by ${member}, who is not a member`,
@@ -106,6 +106,11 @@ function validate(input: TurnInput): void {
     ) {
       throw new InvalidTurnInputError(
         `Completion by ${member} has effort ${String(effort)}, not a whole number from ${String(MIN_EFFORT)} to ${String(MAX_EFFORT)}`,
+      );
+    }
+    if (Number.isNaN(at.getTime())) {
+      throw new InvalidTurnInputError(
+        `Completion by ${member} has a time that is not a valid instant`,
       );
     }
   }
