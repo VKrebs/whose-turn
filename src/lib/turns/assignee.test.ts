@@ -264,34 +264,55 @@ describe("The order of completions does not matter", () => {
 });
 
 describe("Invalid input is rejected", () => {
+  function rejection(input: TurnInput): InvalidTurnInputError {
+    try {
+      assignee("dishes", input);
+    } catch (error) {
+      expect(error).toBeInstanceOf(InvalidTurnInputError);
+      return error as InvalidTurnInputError;
+    }
+    throw new Error("Expected the input to be rejected");
+  }
+
+  // Matches the number on its own, not inside another one (0 in 2026-12-01, 6 in 16).
+  function standalone(number: string): RegExp {
+    return new RegExp(`(?<![\\d.])${number.replace(".", "\\.")}(?![\\d.])`);
+  }
+
   it("Completion by someone who is not a member", () => {
     const input = household(["Ana", "Ben"], [completion("Zoe", "dishes", 1)]);
 
-    expect(() => assignee("dishes", input)).toThrow(InvalidTurnInputError);
+    expect(rejection(input).message).toContain("Zoe");
   });
 
   it("Opt-out by someone who is not a member", () => {
     const input = household(["Ana", "Ben"], [], [optOut("Zoe", "dishes")]);
 
-    expect(() => assignee("dishes", input)).toThrow(InvalidTurnInputError);
+    expect(rejection(input).message).toContain("Zoe");
   });
 
   it("Effort below 1", () => {
     const input = household(["Ana", "Ben"], [completion("Ana", "dishes", 0)]);
 
-    expect(() => assignee("dishes", input)).toThrow(InvalidTurnInputError);
+    const { message } = rejection(input);
+    expect(message).toContain("Ana");
+    expect(message).toMatch(standalone("0"));
   });
 
   it("Effort above 5", () => {
     const input = household(["Ana", "Ben"], [completion("Ana", "dishes", 6)]);
 
-    expect(() => assignee("dishes", input)).toThrow(InvalidTurnInputError);
+    const { message } = rejection(input);
+    expect(message).toContain("Ana");
+    expect(message).toMatch(standalone("6"));
   });
 
   it("Effort that is not a whole number", () => {
     const input = household(["Ana", "Ben"], [completion("Ana", "dishes", 2.5)]);
 
-    expect(() => assignee("dishes", input)).toThrow(InvalidTurnInputError);
+    const { message } = rejection(input);
+    expect(message).toContain("Ana");
+    expect(message).toMatch(standalone("2.5"));
   });
 
   it("Completion time that is not a valid instant", () => {
@@ -300,12 +321,12 @@ describe("Invalid input is rejected", () => {
       [completion("Ana", "dishes", 1, "not a date")],
     );
 
-    expect(() => assignee("dishes", input)).toThrow(InvalidTurnInputError);
+    expect(rejection(input).message).toContain("Ana");
   });
 
   it("Member listed twice", () => {
     const input = household(["Ana", "Ben", "Ana"]);
 
-    expect(() => assignee("dishes", input)).toThrow(InvalidTurnInputError);
+    expect(rejection(input).message).toContain("Ana");
   });
 });
