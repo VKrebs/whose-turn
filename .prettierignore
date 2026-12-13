@@ -1,0 +1,7 @@
+# Prettier checks only the files of the stack. Markdown, YAML and JSON written by
+# Fonderie or OpenSpec are left alone, so updating them never fails the format check.
+/*
+!/src/
+!/eslint.config.js
+!/package.json
+!/tsconfig.json
