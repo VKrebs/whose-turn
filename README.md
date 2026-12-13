@@ -11,6 +11,8 @@ Prerequisites: [mise](https://mise.jdx.dev/), which installs the tools declared 
 ```sh
 mise install
 just ci      # every check of the product, the same command as in CI
+just test    # tests in watch mode
+just fmt     # format the code
 ```
 
 ## Updating Fonderie

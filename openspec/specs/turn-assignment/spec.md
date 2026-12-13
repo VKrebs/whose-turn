@@ -1,10 +1,10 @@
-# Spec Delta
+# turn-assignment Specification
 
 ## Purpose
 
 Decides who the assignee of a chore is, so that effort is shared fairly between the members of a household: the eligible member who has contributed the least effort does the next turn.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Lowest total effort is the assignee
 
@@ -24,6 +24,14 @@ The assignee of a chore SHALL be the eligible member with the lowest total effor
 - **GIVEN** the members Ana and Ben, neither of whom opted out of "dishes"
 - **AND** Ana has two completions of "dishes" with effort 1 each (total effort 2)
 - **AND** Ben has one completion of "fridge" with effort 4 (total effort 4)
+- **WHEN** the assignee of "dishes" is determined
+- **THEN** the assignee is Ana
+
+#### Scenario: Opting out of another chore does not affect eligibility
+
+- **GIVEN** the members Ana and Ben
+- **AND** Ana opted out of "fridge" and has no completions (total effort 0)
+- **AND** Ben has one completion of "bins" with effort 2 (total effort 2)
 - **WHEN** the assignee of "dishes" is determined
 - **THEN** the assignee is Ana
 
@@ -147,7 +155,7 @@ The assignee SHALL depend only on the members, their join order, the opt-outs an
 
 ### Requirement: Invalid input is rejected
 
-Invalid input SHALL be rejected with an error, and no assignee is returned. Input is invalid when a completion or an opt-out refers to someone who is not a member, when a completion's effort is not a whole number from 1 to 5, or when a member is listed more than once.
+Invalid input SHALL be rejected with an error, and no assignee is returned. Input is invalid when a completion or an opt-out refers to someone who is not a member, when a completion's effort is not a whole number from 1 to 5, when a completion's time is not a valid instant, or when a member is listed more than once.
 
 #### Scenario: Completion by someone who is not a member
 
@@ -181,6 +189,13 @@ Invalid input SHALL be rejected with an error, and no assignee is returned. Inpu
 
 - **GIVEN** the members Ana and Ben
 - **AND** a completion of "dishes" by Ana with effort 2.5
+- **WHEN** the assignee of "dishes" is determined
+- **THEN** the input is rejected with an error
+
+#### Scenario: Completion time that is not a valid instant
+
+- **GIVEN** the members Ana and Ben
+- **AND** a completion of "dishes" by Ana with effort 1 whose time is not a valid instant
 - **WHEN** the assignee of "dishes" is determined
 - **THEN** the input is rejected with an error
 
