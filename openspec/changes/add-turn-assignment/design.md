@@ -46,7 +46,7 @@ The function validates the members, then walks the completions once, accumulatin
 
 ### ADR
 
-`docs/adr/0002-typescript-toolchain.md`, written with the `write-adr` skill, records: TypeScript on Node with pnpm; Vitest; Prettier and ESLint with typescript-eslint over Biome (SvelteKit's default tooling and its Svelte support, at the cost of staying on TypeScript 6.0 for now). It states that the application framework and hosting are decided later.
+`docs/adr/0002-typescript-with-prettier-and-eslint.md`, written with the `write-adr` skill, records: TypeScript on Node with pnpm; Vitest; Prettier and ESLint with typescript-eslint over Biome (SvelteKit's default tooling and its Svelte support, at the cost of staying on TypeScript 6.0 for now). It states that the application framework and hosting are decided later.
 
 ## Risks / Trade-offs
 
