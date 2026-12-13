@@ -7,10 +7,10 @@
 
 ## 2. Mutation testing
 
-- [ ] 2.1 Add `@stryker-mutator/core`, `@stryker-mutator/vitest-runner` and `@stryker-mutator/typescript-checker` 10.1.1 as exact development dependencies; verify `pnpm install --frozen-lockfile` succeeds and every license is OSI-approved
-- [ ] 2.2 Add `stryker.config.json` as in design.md and ignore `.stryker-tmp/` and `reports/` in `.gitignore` and `eslint.config.js`; verify `pnpm exec stryker run` reports 100% and writes `reports/mutation/mutation.html`
-- [ ] 2.3 Add Stryker to the `ci` recipe after the tests and add a `mutation` recipe; verify `just ci` passes, and fails when a test is weakened enough to drop the score below 90%
-- [ ] 2.4 Set ADR 0003 to `accepted` and document `just mutation` in `README.md`; verify the ADR index matches
+- [x] 2.1 Add `@stryker-mutator/core`, `@stryker-mutator/vitest-runner` and `@stryker-mutator/typescript-checker` 10.1.1 as exact development dependencies; verify `pnpm install --frozen-lockfile` succeeds and every license is OSI-approved
+- [x] 2.2 Add `stryker.config.json` as in design.md and ignore `.stryker-tmp/` and `reports/` in `.gitignore` and `eslint.config.js`; verify `pnpm exec stryker run` reports 100% and writes `reports/mutation/mutation.html`
+- [x] 2.3 Add Stryker to the `ci` recipe after the tests and add a `mutation` recipe; verify `just ci` passes, and fails when a test is weakened enough to drop the score below 90%
+- [x] 2.4 Set ADR 0003 to `accepted` and document `just mutation` in `README.md`; verify the ADR index matches
 
 ## 3. Integration
 
