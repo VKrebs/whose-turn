@@ -65,6 +65,19 @@ describe("Lowest total effort is the assignee", () => {
       member: "Ana",
     });
   });
+
+  it("Opting out of another chore does not affect eligibility", () => {
+    const input = household(
+      ["Ana", "Ben"],
+      [completion("Ben", "bins", 2)],
+      [optOut("Ana", "fridge")],
+    );
+
+    expect(assignee("dishes", input)).toEqual({
+      kind: "assignee",
+      member: "Ana",
+    });
+  });
 });
 
 describe("Completions count with the effort they were recorded with", () => {

@@ -27,6 +27,14 @@ The assignee of a chore SHALL be the eligible member with the lowest total effor
 - **WHEN** the assignee of "dishes" is determined
 - **THEN** the assignee is Ana
 
+#### Scenario: Opting out of another chore does not affect eligibility
+
+- **GIVEN** the members Ana and Ben
+- **AND** Ana opted out of "fridge" and has no completions (total effort 0)
+- **AND** Ben has one completion of "bins" with effort 2 (total effort 2)
+- **WHEN** the assignee of "dishes" is determined
+- **THEN** the assignee is Ana
+
 ### Requirement: Completions count with the effort they were recorded with
 
 Each completion SHALL add to its member's total effort the effort recorded with that completion, even when other completions of the same chore were recorded with a different effort.
