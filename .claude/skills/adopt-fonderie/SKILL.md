@@ -12,7 +12,7 @@ Fonderie is installed, not copied by hand: this skill's script writes every file
 
 | Kind | Files | On every run |
 | --- | --- | --- |
-| Managed | `.github/workflows/fonderie.yml`, `docs/adr/adr-template.md`, `.github/rulesets/fonderie-main.json` (unless rulesets are off), and for Claude Code `.claude/agents/*-reviewer.md` | Overwritten from Fonderie |
+| Managed | `.github/workflows/fonderie.yml`, `.github/pull_request_template.md`, `docs/adr/adr-template.md`, `.github/rulesets/fonderie-main.json` (unless rulesets are off), and for Claude Code `.claude/agents/*-reviewer.md` | Overwritten from Fonderie |
 | Managed block | A marked block inside `AGENTS.md` and `CONTRIBUTING.md` | Only the block is replaced; the rest of the file belongs to the product |
 | Starter | `README.md`, `CLAUDE.md` (Claude Code only), `mise.toml`, `justfile`, `.editorconfig`, `.gitattributes`, `.gitignore`, `renovate.json`, `docs/adr/README.md`, the product's first ADR (inherit Fonderie's decisions; skipped if the repository already has ADRs) | Created only if missing, then owned by the product |
 | Settings | `.fonderie.json` | Stores the answers, so later runs need no questions |
@@ -21,7 +21,7 @@ The product can add its own rulesets as other files in `.github/rulesets/`: GitH
 
 ## Steps
 
-1. **Check the ground.** Make sure you are at the root of a Git repository. Note whether it has a GitHub remote (`git remote -v`) and whether the GitHub CLI is signed in (`gh auth status`): steps 6 and 7 need them, so tell the user now if they are missing.
+1. **Check the ground.** Make sure you are at the root of a Git repository. Check that mise is installed (`mise --version`): every Fonderie product needs it, locally as in CI. If it is missing, offer to install it the way https://mise.jdx.dev/getting-started.html recommends for the user's system, and do it only if they agree. Note whether it has a GitHub remote (`git remote -v`) and whether the GitHub CLI is signed in (`gh auth status`): steps 6 and 7 need them, so tell the user now if they are missing.
 2. **Settings.** If `.fonderie.json` exists, this is an update: skip to step 3. Otherwise ask the user, in one round, with a recommended answer for each. Take the recommendations from the repository when it answers them (`README.md`, package metadata, the folder the skills were installed in):
     - product name;
     - one sentence describing the product;
@@ -36,14 +36,14 @@ The product can add its own rulesets as other files in `.github/rulesets/`: GitH
     ```
 
     On an update, run it with no arguments. Show the user its report: `created`, `updated`, `block updated`, `unchanged`, `kept`, `skipped`.
-4. **Contract.** If the report shows `contract` lines (no `mise.toml`, no `justfile`, no `ci` recipe), help the user add what is missing, without overwriting their files.
+4. **Contract.** If the report shows `contract` lines (no `mise.toml`, no `justfile`, no `ci` recipe), help the user add what is missing, without overwriting their files. Then read what the `ci` recipe runs: if the product has code but `just ci` does not run its formatter check, its linter, its tests and mutation testing, tell the user and recommend a quality baseline as the product's first change (see the `discover-product` skill).
 5. **OpenSpec.** If there is no `openspec/` folder, initialise it inside the repository, with telemetry off (environment variable `DO_NOT_TRACK=1`) and no prompts:
 
     ```sh
     npx --yes @fission-ai/openspec@2 init --tools <tools> --scope project --no-animation
     ```
 
-    `<tools>` lists the agents from the settings, comma-separated, with OpenSpec's names: `claude-code` is `claude`; `codex`, `cursor`, `github-copilot` and `opencode` keep their names. OpenSpec writes its skills to `.agents/skills/`, which most agents read directly; for Claude Code it adds symbolic links in `.claude/skills/`. Commit both. If the command fails (no network, for example), tell the user to run it themselves; never create `openspec/` by hand.
+    `<tools>` lists the agents from the settings, comma-separated, with OpenSpec's names: `claude-code` is `claude`; `codex`, `cursor`, `github-copilot` and `opencode` keep their names. OpenSpec writes its skills to `.agents/skills/`, which most agents read directly; for Claude Code it adds symbolic links in `.claude/skills/`, or copies on Windows. Commit both. If the command fails (no network, for example), tell the user to run it themselves; never create `openspec/` by hand.
 6. **Commit.** Commit everything, including `.fonderie.json` and the installed skills, after the user agrees.
     - **First adoption, default branch not protected yet**: commit on the default branch and push. If the repository is not on GitHub yet, offer to create it with the visibility from the settings, and only if the user agrees run `gh repo create <owner>/<name> --<public|private> --source . --push`.
     - **Otherwise** (an update, or the default branch is already protected): never commit to the default branch. Create a short-lived branch such as `chore/update-fonderie`, commit, push and open a pull request. A human merges it.
@@ -53,7 +53,9 @@ The product can add its own rulesets as other files in `.github/rulesets/`: GitH
     node <this skill's folder>/scripts/rulesets.mjs apply
     ```
 
-    It uses the user's own GitHub CLI (`gh`), signed in with admin rights on the repository; if `gh` is missing or signed out, say so and stop this step. It creates or updates one ruleset per file and lists rulesets that exist on GitHub but in no file, without touching them. When step 6 opened a pull request that changes `.github/rulesets/`, apply before the pull request is merged: Fonderie's CI checks after each merge that GitHub still matches the files, and fails until they are applied.
+    It uses the user's own GitHub CLI (`gh`), signed in with admin rights on the repository; if `gh` is missing or signed out, say so and stop this step. It creates or updates one ruleset per file and lists rulesets that exist on GitHub but in no file, without touching them. Fonderie's CI checks after each push to the default branch that GitHub still matches the files (job `Rulesets · drift`), and fails until they are applied:
+    - on a first adoption, step 6 pushed before this step, so that first check has failed: once the rulesets are applied, re-run it (`gh run rerun <run id> --failed`, using the latest `Fonderie CI` run on the default branch from `gh run list`) and check that it passes;
+    - when step 6 opened a pull request that changes `.github/rulesets/`, apply before the pull request is merged.
 8. **Finish.** Remind the user that Renovate needs its GitHub app, installed once on their account (https://github.com/apps/renovate), to act on `renovate.json`. For a new product, the next step is the `discover-product` skill.
 
 ## Rules
