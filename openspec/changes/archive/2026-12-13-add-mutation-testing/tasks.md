@@ -15,4 +15,4 @@
 ## 3. Integration
 
 - [x] 3.1 Archive the change on the branch, so `openspec/specs/turn-assignment/spec.md` carries the modified requirement; verify `openspec validate --specs --strict` passes
-- [ ] 3.2 Push and open a pull request from Fonderie's template, naming and justifying each new dependency; verify `fonderie / just ci` passes on GitHub
+- [x] 3.2 Push and open a pull request from Fonderie's template, naming and justifying each new dependency; verify `fonderie / just ci` passes on GitHub
