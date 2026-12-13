@@ -1,0 +1,54 @@
+{
+  "skills": {
+    "adopt-fonderie": {
+      "commit": "d42ed7231c77e09680390739df545f755f18a180",
+      "computedHash": "a92938f40e2231d938876574d0cf31beafb0e198699589a68a0c6588b0bcf739",
+      "skillPath": "skills/adopt-fonderie/SKILL.md",
+      "source": "VKrebs/fonderie",
+      "sourceType": "github"
+    },
+    "discover-product": {
+      "commit": "d42ed7231c77e09680390739df545f755f18a180",
+      "computedHash": "24d823aca008993be38ab037078d61937c16fe149a6a26e58c3ab20d105aa6d7",
+      "skillPath": "skills/discover-product/SKILL.md",
+      "source": "VKrebs/fonderie",
+      "sourceType": "github"
+    },
+    "implement-change": {
+      "commit": "d42ed7231c77e09680390739df545f755f18a180",
+      "computedHash": "37412a3993d5f55e40c669725973337c29f8149629cecc11277329ef7d0c51ca",
+      "skillPath": "skills/implement-change/SKILL.md",
+      "source": "VKrebs/fonderie",
+      "sourceType": "github"
+    },
+    "peer-review": {
+      "commit": "d42ed7231c77e09680390739df545f755f18a180",
+      "computedHash": "f84bc7f7afc1716103cb68001d5a7f1e6e1adc1f9d5acf0602eee69ebc78a5ea",
+      "skillPath": "skills/peer-review/SKILL.md",
+      "source": "VKrebs/fonderie",
+      "sourceType": "github"
+    },
+    "review-spec": {
+      "commit": "d42ed7231c77e09680390739df545f755f18a180",
+      "computedHash": "d88f3b415b6729dc060e384ce8bf7eed0b684de2d776b8fc6c9c27eaf57b1ed3",
+      "skillPath": "skills/review-spec/SKILL.md",
+      "source": "VKrebs/fonderie",
+      "sourceType": "github"
+    },
+    "specify": {
+      "commit": "d42ed7231c77e09680390739df545f755f18a180",
+      "computedHash": "50dbf3104017cea4a9d1cccd9bf00980456a4341b7a903af5419983f2648949b",
+      "skillPath": "skills/specify/SKILL.md",
+      "source": "VKrebs/fonderie",
+      "sourceType": "github"
+    },
+    "write-adr": {
+      "commit": "d42ed7231c77e09680390739df545f755f18a180",
+      "computedHash": "34fbd6796d0a9cd841633ef02642e6b60235b9b5cf9e160b028316de8a7c848f",
+      "skillPath": "skills/write-adr/SKILL.md",
+      "source": "VKrebs/fonderie",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -1,0 +1,11 @@
+{
+  "name": "whose-turn",
+  "description": "Keeps track of whose turn it is for shared chores and tasks.",
+  "visibility": "public",
+  "agents": [
+    "claude-code"
+  ],
+  "fonderieRef": "main",
+  "rulesets": true,
+  "source": "https://github.com/vkrebs/fonderie"
+}
