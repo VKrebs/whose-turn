@@ -22,6 +22,7 @@ export type Assignment =
   | { readonly kind: "none" };
 
 export class InvalidTurnInputError extends Error {
+  // Stryker disable next-line StringLiteral: the name only labels stack traces and logs; it is not product behaviour.
   override name = "InvalidTurnInputError";
 }
 
@@ -117,8 +118,7 @@ function validate(input: TurnInput): void {
 }
 
 function isBefore(candidate: Candidate, current: Candidate): boolean {
-  if (candidate.totalEffort !== current.totalEffort) {
-    return candidate.totalEffort < current.totalEffort;
-  }
+  if (candidate.totalEffort < current.totalEffort) return true;
+  if (candidate.totalEffort > current.totalEffort) return false;
   return candidate.lastCompletion < current.lastCompletion;
 }

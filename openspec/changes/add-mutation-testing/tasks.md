@@ -2,8 +2,8 @@
 
 ## 1. Specified behaviour
 
-- [ ] 1.1 Make each invalid-input test in `src/lib/turns/assignee.test.ts` also check the values its scenario requires in the error message; verify each fails when its message is replaced with an empty string, then stop for human approval of the tests
-- [ ] 1.2 Rewrite `isBefore` as three explicit comparisons and exclude the error's `name` from mutation with its reason; verify the 22 tests still pass
+- [x] 1.1 Make each invalid-input test in `src/lib/turns/assignee.test.ts` also check the values its scenario requires in the error message; verify each fails when its message is replaced with an empty string, then stop for human approval of the tests
+- [x] 1.2 Rewrite `isBefore` as three explicit comparisons and exclude the error's `name` from mutation with its reason; verify the 22 tests still pass
 
 ## 2. Mutation testing
 
