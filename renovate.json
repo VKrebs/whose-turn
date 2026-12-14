@@ -4,5 +4,6 @@
     "config:recommended",
     "helpers:pinGitHubActionDigests"
   ],
-  "labels": ["dependencies"]
+  "labels": ["dependencies"],
+  "ignorePaths": [".github/workflows/fonderie.yml"]
 }

@@ -1,8 +1,8 @@
 {
   "skills": {
     "adopt-fonderie": {
-      "commit": "87ff1bd9a5dd6b02905f065888c2c01bebb5e17b",
-      "computedHash": "92610b7e599262da206fa8eb7289305f5227a09b9891cc55b483a29989257d1f",
+      "commit": "12431fc2155545fe427e04fe9e345ffb63ae6f18",
+      "computedHash": "b6a37099129192f14101a33f4ae1d6de62a0d77fca0b88b26d6de600f728c191",
       "skillPath": "skills/adopt-fonderie/SKILL.md",
       "source": "VKrebs/fonderie",
       "sourceType": "github"
@@ -15,15 +15,15 @@
       "sourceType": "github"
     },
     "implement-change": {
-      "commit": "87ff1bd9a5dd6b02905f065888c2c01bebb5e17b",
-      "computedHash": "350713cf811b4b67e2a8e199598e1714b2defc670fce500c29da3ddffd52e2af",
+      "commit": "12431fc2155545fe427e04fe9e345ffb63ae6f18",
+      "computedHash": "aeb2bf910ed6b55176c1e82849ee283af479dd6a28ed566303f1bb8ded261265",
       "skillPath": "skills/implement-change/SKILL.md",
       "source": "VKrebs/fonderie",
       "sourceType": "github"
     },
     "peer-review": {
-      "commit": "87ff1bd9a5dd6b02905f065888c2c01bebb5e17b",
-      "computedHash": "5366d3be562e85851c41762c78d3782233bf0381ced818b96d202cd283698dc7",
+      "commit": "12431fc2155545fe427e04fe9e345ffb63ae6f18",
+      "computedHash": "24466b2ebb9a86ba46f1c9768dbdc44b265cc829bff2b971039723506ba06154",
       "skillPath": "skills/peer-review/SKILL.md",
       "source": "VKrebs/fonderie",
       "sourceType": "github"

@@ -5,7 +5,7 @@
   "agents": [
     "claude-code"
   ],
-  "fonderieRef": "main",
   "rulesets": true,
+  "fonderieCommit": "12431fc2155545fe427e04fe9e345ffb63ae6f18",
   "source": "https://github.com/vkrebs/fonderie"
 }
