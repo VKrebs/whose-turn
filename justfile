@@ -25,8 +25,12 @@ fmt:
 test:
     pnpm exec vitest
 
+# fonderie:begin (managed by Fonderie, do not edit inside this block)
+
 # Update Fonderie's and OpenSpec's skills, then ask your agent to run the adopt-fonderie skill.
 update-fonderie:
-    npx skills@latest update
+    npx --yes skills@1 update
     npx --yes @fission-ai/openspec@2 update
     @echo "Now ask your agent to run the adopt-fonderie skill to refresh Fonderie's managed files."
+
+# fonderie:end
